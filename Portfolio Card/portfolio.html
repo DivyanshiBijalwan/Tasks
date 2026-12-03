@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Divyanshi Bijalwan</title>
+  <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+
+  <div class="card">
+
+    <div class="top">
+      <div class="circle">DB</div>
+      <p id="greeting"></p>
+      <h1>Divyanshi Bijalwan</h1>
+      <p>BCA Graduate | MCA Student</p>
+      <p>Haridwar, Uttarakhand, India</p>
+    </div>
+
+    <div class="buttons">
+      <button class="tab active" onclick="showSection('about', this)">About</button>
+      <button class="tab" onclick="showSection('skills', this)">Skills</button>
+      <button class="tab" onclick="showSection('projects', this)">Projects</button>
+      <button class="tab" onclick="showSection('internships', this)">Internships</button>
+      <button class="tab" onclick="showSection('contact', this)">Contact</button>
+    </div>
+
+    <div id="about" class="section">
+      <h2>About Me</h2>
+      <p>
+        I completed my BCA from Uttaranchal University, Dehradun in 2026
+        and I am now doing my MCA (2026 - 2028). I’m a simple, creative, and hardworking person who loves learning new things. 
+        I enjoy creating new things, improving my skills, and learning from my experiences. 
+        I believe in growing at my own pace and becoming a better version of myself every day.
+      </p>
+    </div>
+
+    <div id="skills" class="section hide">
+      <h2>Skills</h2>
+      <p><b>Languages</b></p>
+      <span class="tag">JavaScript</span>
+      <span class="tag">C#</span>
+      <span class="tag">Python</span>
+      <span class="tag">SQL</span>
+
+      <p><b>Frontend</b></p>
+      <span class="tag">HTML5</span>
+      <span class="tag">CSS3</span>
+      <span class="tag">React.js</span>
+      <span class="tag">Tailwind CSS</span>
+
+      <p><b>Backend and Database</b></p>
+      <span class="tag">ASP.NET Core MVC</span>
+      <span class="tag">Entity Framework Core</span>
+      <span class="tag">SQLite</span>
+      <span class="tag">MySQL</span>
+
+      <p><b>Tools</b></p>
+      <span class="tag">Git</span>
+      <span class="tag">GitHub</span>
+      <span class="tag">VS Code</span>
+      <span class="tag">Figma</span>
+      <span class="tag">Canva</span>
+      <span class="tag">Chart.js</span>
+    </div>
+
+    <div id="projects" class="section hide">
+      <h2>Projects</h2>
+
+      <div class="box">
+        <h3>NeuroTrack - Brain Performance Analyzer</h3>
+        <p>
+          A website with mini-games that measure reaction speed, memory and
+          focus. It saves scores in SQLite and shows progress charts using
+          Chart.js.
+        </p>
+        <small>C#, ASP.NET Core MVC, JavaScript</small>
+      </div>
+
+      <div class="box">
+        <h3>Zenith Studio - Digital Agency Website</h3>
+        <p>
+          A responsive agency website made with reusable React components and
+          Tailwind CSS.
+        </p>
+        <small>React.js, JavaScript, Tailwind CSS</small>
+      </div>
+
+      <div class="box">
+        <h3>Student Result Management System</h3>
+        <p>
+          A web system to add, edit, search and delete student results,
+          connected to a MySQL database.
+        </p>
+        <small>HTML, CSS, JavaScript, MySQL</small>
+      </div>
+    </div>
+
+    <div id="internships" class="section hide">
+      <h2>Internships</h2>
+
+      <div class="box">
+        <h3>Web Development Intern - Great Learning (2025)</h3>
+        <p>Built responsive web pages using HTML, CSS and JavaScript and turned design mockups into working layouts.</p>
+      </div>
+
+      <div class="box">
+        <h3>Python Programming Intern - Internshala (2024)</h3>
+        <p>Completed Python projects on loops, functions, OOP and file handling, and solved 20+ coding exercises.</p>
+      </div>
+    </div>
+
+    <div id="contact" class="section hide">
+      <h2>Contact</h2>
+      <p>Email: divyanshi.bijalwan@gmail.com</p>
+      <p>Phone: +91 8267929354</p>
+      <p>
+        <a href="https://linkedin.com/in/divyanshibijalwan" target="_blank">LinkedIn</a> |
+        <a href="https://github.com/DivyanshiBijalwan" target="_blank">GitHub</a>
+      </p>
+      <button class="tab" id="copyBtn" onclick="copyEmail()">Copy Email</button>
+    </div>
+
+  </div>
+
+  <script src="portfolio.js"></script>
+</body>
+</html>
