@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSC CGL Test Series Plans</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>SSC CGL Test Series</h1>
+  <p class="sub">Pick a plan and start practicing for the exam.</p>
+
+  <!-- Monthly / Yearly buttons -->
+  <div class="switch">
+    <button id="monthlyBtn" class="active" onclick="setPlan('monthly')">Monthly</button>
+    <button id="yearlyBtn" onclick="setPlan('yearly')">Yearly</button>
+  </div>
+  <p class="save" id="saveText">Pay yearly and get 2 months free</p>
+
+  <div class="cards">
+
+    <!-- Plan 1 -->
+    <div class="card">
+      <h2>Practice Pack</h2>
+      <p class="price">&#8377;<span id="price1">149</span><small class="per">/month</small></p>
+      <ul>
+        <li>500 Practice Questions</li>
+        <li>Topic-wise Quizzes</li>
+        <li>Answer Explanations</li>
+        <li>2 Mock Tests a Month</li>
+        <li class="no">Doubt Class</li>
+      </ul>
+      <button class="choose" onclick="choosePlan('Practice Pack', 'price1')">Choose Plan</button>
+    </div>
+
+    <!-- Plan 2 -->
+    <div class="card popular">
+      <p class="badge">Most Popular</p>
+      <h2>Mock Series</h2>
+      <p class="price">&#8377;<span id="price2">349</span><small class="per">/month</small></p>
+      <ul>
+        <li>1500 Practice Questions</li>
+        <li>10 Mock Tests a Month</li>
+        <li>Previous Year Papers</li>
+        <li>Score and Rank Report</li>
+        <li class="no">Doubt Class</li>
+      </ul>
+      <button class="choose" onclick="choosePlan('Mock Series', 'price2')">Choose Plan</button>
+    </div>
+
+    <!-- Plan 3 -->
+    <div class="card">
+      <h2>Complete Course</h2>
+      <p class="price">&#8377;<span id="price3">699</span><small class="per">/month</small></p>
+      <ul>
+        <li>5000+ Practice Questions</li>
+        <li>Unlimited Mock Tests</li>
+        <li>Previous Year Papers</li>
+        <li>Weekly Doubt Class</li>
+        <li>Personal Study Planner</li>
+      </ul>
+      <button class="choose" onclick="choosePlan('Complete Course', 'price3')">Choose Plan</button>
+    </div>
+
+  </div>
+
+  <p id="message"></p>
+
+  <script src="script.js"></script>
+</body>
+</html>

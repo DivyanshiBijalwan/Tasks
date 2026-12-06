@@ -1,0 +1,188 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #89cff0;
+  margin: 0;
+  padding: 30px 15px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 36px;
+  margin-bottom: 5px;
+}
+
+.sub {
+  margin-top: 0;
+  font-size: 16px;
+}
+
+/* monthly / yearly buttons */
+.switch {
+  margin-top: 20px;
+}
+
+.switch button {
+  background-color: white;
+  border: 2px solid white;
+  padding: 10px 25px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+#monthlyBtn {
+  border-radius: 25px 0 0 25px;
+}
+
+#yearlyBtn {
+  border-radius: 0 25px 25px 0;
+}
+
+.switch button.active {
+  background-color: black;
+  color: white;
+  border-color: black;
+}
+
+.save {
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+/* cards row: three in one line */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  max-width: 1000px;
+  margin: 40px auto 20px;
+}
+
+/* single card */
+.card {
+  background-color: white;
+  width: 290px;
+  box-sizing: border-box;
+  padding: 35px 22px 25px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+/* middle card */
+.popular {
+  border: 3px solid black;
+}
+
+.badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: black;
+  color: white;
+  padding: 5px 16px;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: bold;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* price */
+.price {
+  font-size: 40px;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+.per {
+  font-size: 14px;
+  font-weight: normal;
+}
+
+/* features list */
+.card ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 25px;
+  text-align: left;
+  flex-grow: 1;
+}
+
+.card li {
+  padding: 10px 0;
+  border-bottom: 1px solid #89cff0;
+  font-size: 14px;
+}
+
+.card li::before {
+  content: "\2713  ";
+  font-weight: bold;
+}
+
+/* feature not included */
+.card li.no {
+  text-decoration: line-through;
+  color: gray;
+}
+
+.card li.no::before {
+  content: "\2717  ";
+}
+
+/* choose button */
+.choose {
+  background-color: #89cff0;
+  border: none;
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.choose:hover {
+  background-color: black;
+  color: white;
+}
+
+/* message after choosing */
+#message {
+  font-weight: bold;
+  font-size: 16px;
+  margin-top: 25px;
+}
+
+/* tablet and phone: cards stack in one column */
+@media (max-width: 950px) {
+  .card {
+    width: 100%;
+    max-width: 350px;
+  }
+
+  .cards {
+    gap: 35px;
+  }
+}
+
+@media (max-width: 400px) {
+  h1 {
+    font-size: 28px;
+  }
+}
