@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testimonials</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <h1>What Our Customers Say</h1>
+    <p class="subtitle">Honest feedback from people who used our service</p>
+
+    <div class="buttons">
+      <button class="active" onclick="filterCards(0, this)">All</button>
+      <button onclick="filterCards(5, this)">5 Stars</button>
+      <button onclick="filterCards(4, this)">4 Stars</button>
+      <button onclick="filterCards(3, this)">3 Stars</button>
+    </div>
+
+    <div class="cards" id="cards"></div>
+
+    <div class="form-box">
+      <h2>Add Your Review</h2>
+      <input type="text" id="name" placeholder="Your name">
+      <input type="text" id="job" placeholder="Your job (optional)">
+      <select id="rating">
+        <option value="5">5 Stars</option>
+        <option value="4">4 Stars</option>
+        <option value="3">3 Stars</option>
+      </select>
+      <textarea id="message" rows="3" placeholder="Write your feedback..."></textarea>
+      <button onclick="addReview()">Submit</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

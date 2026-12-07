@@ -1,0 +1,153 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #fdf6f0;
+  color: #444;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: auto;
+  padding: 40px 0;
+}
+
+h1 {
+  text-align: center;
+  color: #5a4a6a;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #888;
+  margin-bottom: 25px;
+}
+
+/* filter buttons */
+.buttons {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.buttons button {
+  background-color: #ffffff;
+  border: 1px solid #d9c8e8;
+  color: #5a4a6a;
+  padding: 8px 18px;
+  margin: 4px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.buttons button:hover {
+  background-color: #efe3fa;
+}
+
+.buttons button.active {
+  background-color: #d9c8e8;
+}
+
+/* cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+/* light card colors */
+.color0 { background-color: #fde2e4; }
+.color1 { background-color: #e2ece9; }
+.color2 { background-color: #dfe7fd; }
+.color3 { background-color: #fff1c9; }
+
+.stars {
+  color: #f4a000;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.card p {
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.card h3 {
+  margin: 15px 0 2px 0;
+  font-size: 16px;
+  color: #333;
+}
+
+.card span {
+  font-size: 13px;
+  color: #777;
+}
+
+/* form */
+.form-box {
+  background-color: #ffffff;
+  max-width: 450px;
+  margin: 45px auto 0 auto;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.form-box h2 {
+  margin-top: 0;
+  text-align: center;
+  color: #5a4a6a;
+}
+
+.form-box input,
+.form-box select,
+.form-box textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.form-box button {
+  width: 100%;
+  padding: 10px;
+  background-color: #b9a2d6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.form-box button:hover {
+  background-color: #a58cc6;
+}
+
+/* responsive */
+@media (max-width: 800px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
