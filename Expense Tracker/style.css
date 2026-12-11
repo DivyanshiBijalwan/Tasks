@@ -1,0 +1,142 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #eef7f1;
+  color: #444;
+}
+
+.container {
+  width: 90%;
+  max-width: 500px;
+  margin: auto;
+  padding: 30px 0;
+}
+
+h1 {
+  text-align: center;
+  color: #4a7c63;
+}
+
+/* total */
+.total-box {
+  background-color: #d8efe0;
+  text-align: center;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.total-box p {
+  margin: 0;
+  color: #6b8f7b;
+}
+
+.total-box h2 {
+  margin: 5px 0 0 0;
+  font-size: 34px;
+  color: #3b6b52;
+}
+
+/* form */
+.form-box {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  margin-bottom: 20px;
+}
+
+.form-box input,
+.form-box select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border: 1px solid #d5e3da;
+  border-radius: 6px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.form-box button {
+  width: 100%;
+  padding: 10px;
+  background-color: #8fcaa5;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.form-box button:hover {
+  background-color: #79b890;
+}
+
+.error {
+  color: #d9534f;
+  font-size: 13px;
+  margin: 10px 0 0 0;
+  text-align: center;
+}
+
+/* list */
+.list-box {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.list-box h3 {
+  margin-top: 0;
+  color: #4a7c63;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f6fbf8;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  border-left: 4px solid #8fcaa5;
+}
+
+.info span {
+  display: block;
+  font-size: 12px;
+  color: #888;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: bold;
+}
+
+.delete-btn {
+  background-color: #fbe0e0;
+  color: #c0504d;
+  border: none;
+  border-radius: 4px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background-color: #f6c8c8;
+}
+
+.empty {
+  text-align: center;
+  color: #999;
+  padding: 15px;
+}
