@@ -1,0 +1,150 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #fff4e6;
+  color: #444;
+}
+
+.container {
+  width: 90%;
+  max-width: 520px;
+  margin: auto;
+  padding: 35px 0;
+}
+
+h1 {
+  text-align: center;
+  color: #c27c3a;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #999;
+  margin-bottom: 25px;
+}
+
+/* search */
+.search-box {
+  display: flex;
+  gap: 8px;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 11px;
+  border: 1px solid #f0d9bd;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.search-box button {
+  padding: 11px 22px;
+  background-color: #f4b97a;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.search-box button:hover {
+  background-color: #e8a561;
+}
+
+.message {
+  text-align: center;
+  color: #c27c3a;
+  margin: 20px 0;
+}
+
+.message.error {
+  color: #d9534f;
+}
+
+/* country card */
+.country-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  margin-top: 20px;
+  display: none;
+}
+
+.country-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-bottom: 1px solid #eee;
+}
+
+.details {
+  padding: 20px;
+}
+
+.details h2 {
+  margin: 0 0 15px 0;
+  color: #c27c3a;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid #f5ece0;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.row .label {
+  color: #999;
+}
+
+.row .value {
+  font-weight: bold;
+  text-align: right;
+}
+
+/* other matches */
+.others {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.others p {
+  font-size: 13px;
+  color: #999;
+  margin-bottom: 6px;
+}
+
+.others button {
+  background-color: #ffffff;
+  border: 1px solid #f0d9bd;
+  color: #c27c3a;
+  padding: 6px 14px;
+  margin: 3px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.others button:hover {
+  background-color: #fde9d0;
+}
+
+@media (max-width: 400px) {
+  .country-card img {
+    height: 170px;
+  }
+}
+
+/* emoji flag (used only when no flag image is available) */
+.emoji-flag {
+  font-size: 90px;
+  text-align: center;
+  padding: 20px 0 10px 0;
+  background-color: #fffaf3;
+}
