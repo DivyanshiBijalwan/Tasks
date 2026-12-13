@@ -1,0 +1,169 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #e6f3fb;
+  color: #444;
+}
+
+.container {
+  width: 90%;
+  max-width: 520px;
+  margin: auto;
+  padding: 35px 0;
+}
+
+h1 {
+  text-align: center;
+  color: #4a86b0;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #8a9aa6;
+  margin-bottom: 25px;
+}
+
+/* search */
+.search-box {
+  display: flex;
+  gap: 8px;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 11px;
+  border: 1px solid #c9e0ef;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.search-box button {
+  padding: 11px 22px;
+  background-color: #7fb8de;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.search-box button:hover {
+  background-color: #66a5cf;
+}
+
+.message {
+  text-align: center;
+  color: #4a86b0;
+  margin: 20px 0;
+}
+
+.message.error {
+  color: #d9534f;
+}
+
+/* weather card */
+.weather-card {
+  display: none;
+  background-color: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 25px 20px;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.weather-card h2 {
+  margin: 0;
+  color: #4a86b0;
+}
+
+.icon {
+  font-size: 70px;
+  margin: 10px 0 0 0;
+}
+
+.temp {
+  font-size: 52px;
+  font-weight: bold;
+  margin: 0;
+  color: #3d6f93;
+}
+
+.condition {
+  margin: 5px 0 20px 0;
+  font-size: 18px;
+  color: #777;
+}
+
+.info {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.info-box {
+  flex: 1;
+  background-color: #eef7fc;
+  padding: 12px 5px;
+  border-radius: 10px;
+}
+
+.info-box span {
+  display: block;
+  font-size: 13px;
+  color: #8a9aa6;
+  margin-bottom: 4px;
+}
+
+.info-box b {
+  color: #3d6f93;
+}
+
+.weather-card h3 {
+  text-align: left;
+  color: #4a86b0;
+  margin-bottom: 10px;
+}
+
+/* forecast */
+.forecast {
+  display: flex;
+  gap: 8px;
+}
+
+.day {
+  flex: 1;
+  background-color: #f4fafe;
+  padding: 10px 2px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.day .d-icon {
+  font-size: 24px;
+  margin: 5px 0;
+}
+
+.day .max {
+  font-weight: bold;
+  color: #3d6f93;
+}
+
+.day .min {
+  color: #999;
+}
+
+@media (max-width: 420px) {
+  .temp {
+    font-size: 42px;
+  }
+
+  .forecast {
+    gap: 4px;
+  }
+
+  .day {
+    font-size: 11px;
+  }
+}
