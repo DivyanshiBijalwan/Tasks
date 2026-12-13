@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- top bar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="logo"><span>Velora</span></div>
+      <div class="cart-badge">🛒 <span id="count">0</span> items</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="intro">
+      <h1>Find Your Favourites</h1>
+      <p>Add products to your cart and manage them easily.</p>
+    </div>
+
+    <div class="main">
+      <!-- products -->
+      <section class="products" id="products"></section>
+
+      <!-- cart -->
+      <aside class="cart-box">
+        <h2>Your Cart</h2>
+        <div id="cartItems"></div>
+
+        <div class="summary">
+          <div class="total-row">
+            <span>Total</span>
+            <b>₹ <span id="total">0</span></b>
+          </div>
+          <button class="clear-btn" onclick="clearCart()">Clear Cart</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
