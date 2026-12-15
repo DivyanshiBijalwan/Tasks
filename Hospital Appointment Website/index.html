@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareWell Hospital - Book an Appointment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="logo">Care<span>Well</span></a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#doctors">Doctors</a>
+        <a href="#book">Book</a>
+        <a href="#appointments">My Appointments</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- hero -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <span class="small-tag">Your health, our priority</span>
+      <h1>Book Your Doctor Appointment in a Few Clicks</h1>
+      <p>Meet our experienced doctors, check the services we offer and choose a time that suits you.</p>
+      <div class="hero-buttons">
+        <a href="#book" class="btn-main">Book Appointment</a>
+        <a href="#doctors" class="btn-light">View Doctors</a>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat"><b>6</b><span>Departments</span></div>
+      <div class="stat"><b>6</b><span>Expert Doctors</span></div>
+      <div class="stat"><b>24/7</b><span>Emergency Care</span></div>
+    </div>
+  </section>
+
+  <!-- services -->
+  <section class="section" id="services">
+    <h2 class="title">Our Services</h2>
+    <p class="subtitle">Complete care under one roof</p>
+    <div class="services" id="services-list"></div>
+  </section>
+
+  <!-- doctors -->
+  <section class="section alt" id="doctors">
+    <h2 class="title">Our Doctors</h2>
+    <p class="subtitle">Choose a department to see its doctors</p>
+    <div class="filters" id="filters"></div>
+    <div class="doctors" id="doctors-list"></div>
+  </section>
+
+  <!-- booking -->
+  <section class="section" id="book">
+    <h2 class="title">Book an Appointment</h2>
+    <p class="subtitle">Fill in the details and pick a time slot</p>
+
+    <div class="book-box">
+      <form id="bookForm" onsubmit="bookAppointment(event)" novalidate>
+        <div class="row">
+          <div class="field">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Your name">
+          </div>
+          <div class="field">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="10 digit mobile number" maxlength="10">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="doctor">Doctor</label>
+            <select id="doctor" onchange="showSlots()"></select>
+          </div>
+          <div class="field">
+            <label for="date">Date</label>
+            <input type="date" id="date" onchange="showSlots()">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Time Slot</label>
+          <div class="slots" id="slots">
+            <p class="hint">Select a doctor and date to see time slots.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="reason">Reason for Visit (optional)</label>
+          <textarea id="reason" rows="3" placeholder="Write your problem in short..."></textarea>
+        </div>
+
+        <p class="error" id="error"></p>
+        <button type="submit" class="btn-main full">Confirm Appointment</button>
+      </form>
+
+      <div class="success" id="success"></div>
+    </div>
+  </section>
+
+  <!-- my appointments -->
+  <section class="section alt" id="appointments">
+    <h2 class="title">My Appointments</h2>
+    <p class="subtitle">Appointments booked on this device</p>
+    <div class="appointments" id="appointments-list"></div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 CareWell Hospital. This is a student project with sample data.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
