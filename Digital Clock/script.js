@@ -1,7 +1,7 @@
-// 12 or 24 hour format (default is 12)
+
 var format = 12;
 
-// add a zero in front if number is less than 10
+
 function addZero(num) {
   if (num < 10) {
     return "0" + num;
@@ -17,7 +17,7 @@ function updateClock() {
   var seconds = now.getSeconds();
   var ampm = "AM";
 
-  // greeting based on time
+  
   var greeting = "";
   if (hours < 12) {
     greeting = "Good Morning";
@@ -27,7 +27,7 @@ function updateClock() {
     greeting = "Good Evening";
   }
 
-  // convert to 12 hour if needed
+  
   if (format == 12) {
     if (hours >= 12) {
       ampm = "PM";
@@ -41,14 +41,14 @@ function updateClock() {
     document.getElementById("ampm").style.display = "none";
   }
 
-  // show time on page
+  
   document.getElementById("hours").innerHTML = addZero(hours);
   document.getElementById("minutes").innerHTML = addZero(minutes);
   document.getElementById("seconds").innerHTML = addZero(seconds);
   document.getElementById("ampm").innerHTML = ampm;
   document.getElementById("greeting").innerHTML = greeting;
 
-  // show date
+  
   var days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   var months = ["January", "February", "March", "April", "May", "June", "July",
                 "August", "September", "October", "November", "December"];
@@ -58,7 +58,7 @@ function updateClock() {
   document.getElementById("date").innerHTML = dateText;
 }
 
-// change between 12 and 24 hour
+
 function setFormat(f) {
   format = f;
 
@@ -69,6 +69,6 @@ function setFormat(f) {
   updateClock();
 }
 
-// run once, then every 1 second
+
 updateClock();
 setInterval(updateClock, 1000);

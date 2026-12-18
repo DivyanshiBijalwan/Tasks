@@ -16,7 +16,7 @@ body {
   box-sizing: border-box;
 }
 
-/* top part */
+              
 .top {
   text-align: center;
   border-bottom: 3px solid #89cff0;
@@ -42,7 +42,7 @@ h1 {
   margin: 8px 0;
 }
 
-/* buttons */
+             
 .buttons {
   text-align: center;
   margin: 18px 0;
@@ -67,7 +67,7 @@ h1 {
   font-weight: bold;
 }
 
-/* sections */
+              
 .section {
   animation: fade 0.5s;
 }
@@ -94,7 +94,7 @@ h1 {
   }
 }
 
-/* skills */
+            
 .tag {
   display: inline-block;
   background-color: #89cff0;
@@ -104,7 +104,7 @@ h1 {
   font-size: 14px;
 }
 
-/* projects and internships */
+                              
 .box {
   border: 2px solid #89cff0;
   border-radius: 10px;
@@ -126,7 +126,7 @@ a {
   font-weight: bold;
 }
 
-/* small screens */
+                   
 @media (max-width: 500px) {
   .card {
     padding: 15px;

@@ -3,17 +3,17 @@ var message = document.getElementById("message");
 var card = document.getElementById("countryCard");
 var others = document.getElementById("others");
 
-// free API (no key needed)
+
 var API_URL = "https://countries.dev/name/";
 
-// press Enter to search
+
 input.addEventListener("keypress", function (e) {
   if (e.key == "Enter") {
     searchCountry();
   }
 });
 
-// get the country name (some APIs give a text, some give an object)
+
 function getName(country) {
   if (typeof country.name == "string") {
     return country.name;
@@ -21,7 +21,7 @@ function getName(country) {
   return country.name.common;
 }
 
-// search country from the API
+
 async function searchCountry() {
   var name = input.value.trim();
 
@@ -37,7 +37,7 @@ async function searchCountry() {
   try {
     var response = await fetch(API_URL + encodeURIComponent(name));
 
-    // country not found
+    
     if (response.status == 404) {
       showMessage("Country not found. Please check the spelling.", true);
       return;
@@ -55,7 +55,7 @@ async function searchCountry() {
     showResults(data, name);
 
   } catch (error) {
-    // API did not work, so we search in our saved list
+    
     console.log("API error:", error);
     var saved = backupCountries.filter(function (c) {
       return c.name.toLowerCase().indexOf(name.toLowerCase()) != -1;
@@ -70,7 +70,7 @@ async function searchCountry() {
   }
 }
 
-// pick the best match and show it
+
 function showResults(data, name) {
   var best = data[0];
   for (var i = 0; i < data.length; i++) {
@@ -83,9 +83,9 @@ function showResults(data, name) {
   showOtherMatches(data, best);
 }
 
-// show details of one country
+
 function showCountry(country) {
-  // capital can be missing, or can be a list
+  
   var capital = "N/A";
   if (Array.isArray(country.capital)) {
     capital = country.capital.join(", ");
@@ -93,7 +93,7 @@ function showCountry(country) {
     capital = country.capital;
   }
 
-  // currencies are a list of objects, so we collect the names
+  
   var currency = "N/A";
   if (country.currencies) {
     var list = [];
@@ -113,7 +113,7 @@ function showCountry(country) {
 
   card.innerHTML = "";
 
-  // flag image (if no image link, show the emoji flag)
+  
   var flagLink = getFlagLink(country);
   if (flagLink) {
     var flag = document.createElement("img");
@@ -143,7 +143,7 @@ function showCountry(country) {
   card.style.display = "block";
 }
 
-// find the flag image link
+
 function getFlagLink(country) {
   if (country.flags && (country.flags.svg || country.flags.png)) {
     return country.flags.svg || country.flags.png;
@@ -154,7 +154,7 @@ function getFlagLink(country) {
   return null;
 }
 
-// make one row (label + value)
+
 function makeRow(label, value) {
   var row = document.createElement("div");
   row.className = "row";
@@ -172,7 +172,7 @@ function makeRow(label, value) {
   return row;
 }
 
-// if more than one country matches, show buttons for the others
+
 function showOtherMatches(data, best) {
   if (data.length <= 1) {
     return;
@@ -202,8 +202,8 @@ function showMessage(text, isError) {
   message.className = isError ? "message error" : "message";
 }
 
-// saved list (used only when the API does not work)
-// population values are approximate
+
+
 var backupCountries = [
   { name: "India", capital: "New Delhi", population: 1417000000, region: "Asia", flag: "🇮🇳", currencies: [{ code: "INR", name: "Indian rupee", symbol: "₹" }] },
   { name: "United States", capital: "Washington, D.C.", population: 335000000, region: "Americas", flag: "🇺🇸", currencies: [{ code: "USD", name: "United States dollar", symbol: "$" }] },

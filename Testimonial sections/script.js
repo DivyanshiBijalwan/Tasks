@@ -1,4 +1,4 @@
-// list of testimonials (sample data)
+
 var reviews = [
   { name: "Divyanshi", job: "Teacher", rating: 5, text: "Very easy to use and the support team replied really fast. I am happy with the service." },
   { name: "Anjali Naudiyal", job: "Shop Owner", rating: 4, text: "Good quality work. It helped my small business get more customers online." },
@@ -10,7 +10,7 @@ var reviews = [
 
 var cardsDiv = document.getElementById("cards");
 
-// show the cards on the page
+
 function showCards(list) {
   cardsDiv.innerHTML = "";
 
@@ -22,7 +22,7 @@ function showCards(list) {
   for (var i = 0; i < list.length; i++) {
     var r = list[i];
 
-    // make star text
+    
     var stars = "";
     for (var s = 0; s < 5; s++) {
       if (s < r.rating) {
@@ -44,7 +44,7 @@ function showCards(list) {
   }
 }
 
-// filter by rating (0 means all)
+
 function filterCards(rating, btn) {
   var allButtons = document.querySelectorAll(".buttons button");
   for (var i = 0; i < allButtons.length; i++) {
@@ -62,7 +62,7 @@ function filterCards(rating, btn) {
   }
 }
 
-// add a new review from the form
+
 function addReview() {
   var name = document.getElementById("name").value.trim();
   var job = document.getElementById("job").value.trim();
@@ -81,11 +81,11 @@ function addReview() {
   reviews.push({ name: name, job: job, rating: Number(rating), text: message });
   showCards(reviews);
 
-  // clear the form
+  
   document.getElementById("name").value = "";
   document.getElementById("job").value = "";
   document.getElementById("message").value = "";
 }
 
-// show all cards when page opens
+
 showCards(reviews);

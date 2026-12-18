@@ -1,4 +1,4 @@
-/* colors are kept here so they are easy to change */
+                                                     
 :root {
   --main: #8b6fd1;
   --main-dark: #6f54b5;
@@ -21,7 +21,7 @@ body {
   color: var(--text);
 }
 
-/* ---------- navbar ---------- */
+                                  
 .navbar {
   background-color: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(8px);
@@ -58,7 +58,7 @@ body {
   font-weight: 500;
 }
 
-/* ---------- layout ---------- */
+                                  
 .container {
   max-width: 1100px;
   margin: auto;
@@ -86,7 +86,7 @@ body {
   align-items: start;
 }
 
-/* ---------- products ---------- */
+                                    
 .products {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -106,7 +106,7 @@ body {
   box-shadow: 0 12px 28px rgba(110, 84, 181, 0.18);
 }
 
-/* photo area: emoji is behind, photo is on top */
+                                                  
 .photo {
   position: relative;
   aspect-ratio: 1 / 1;
@@ -183,7 +183,7 @@ body {
   transform: scale(0.97);
 }
 
-/* ---------- cart ---------- */
+                                
 .cart-box {
   background-color: #ffffff;
   border-radius: 18px;
@@ -342,7 +342,7 @@ body {
   background-color: #fdeeed;
 }
 
-/* ---------- responsive ---------- */
+                                      
 @media (max-width: 900px) {
   .main {
     grid-template-columns: 1fr;

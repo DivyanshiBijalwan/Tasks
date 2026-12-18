@@ -1,22 +1,22 @@
-// get saved expenses from browser storage (or start with empty list)
+
 var expenses = JSON.parse(localStorage.getItem("expenses")) || [];
 
 var list = document.getElementById("list");
 var totalText = document.getElementById("total");
 var errorText = document.getElementById("error");
 
-// save the list in localStorage so it stays after refresh
+
 function saveData() {
   localStorage.setItem("expenses", JSON.stringify(expenses));
 }
 
-// add a new expense
+
 function addExpense() {
   var title = document.getElementById("title").value.trim();
   var amount = document.getElementById("amount").value;
   var category = document.getElementById("category").value;
 
-  // check inputs
+  
   if (title == "" || amount == "") {
     errorText.textContent = "Please enter expense name and amount.";
     return;
@@ -40,12 +40,12 @@ function addExpense() {
   saveData();
   showExpenses();
 
-  // clear the form
+  
   document.getElementById("title").value = "";
   document.getElementById("amount").value = "";
 }
 
-// delete an expense using its id
+
 function deleteExpense(id) {
   expenses = expenses.filter(function (e) {
     return e.id != id;
@@ -54,7 +54,7 @@ function deleteExpense(id) {
   showExpenses();
 }
 
-// show all expenses and update total
+
 function showExpenses() {
   list.innerHTML = "";
   var total = 0;
@@ -69,7 +69,7 @@ function showExpenses() {
 
     var li = document.createElement("li");
 
-    // left side: name + category
+    
     var info = document.createElement("div");
     info.className = "info";
     info.textContent = e.title;
@@ -77,7 +77,7 @@ function showExpenses() {
     cat.textContent = e.category;
     info.appendChild(cat);
 
-    // right side: amount + delete button
+    
     var right = document.createElement("div");
     right.className = "right";
     var amt = document.createElement("div");
@@ -101,5 +101,5 @@ function showExpenses() {
   totalText.textContent = total;
 }
 
-// show saved expenses when page opens
+
 showExpenses();

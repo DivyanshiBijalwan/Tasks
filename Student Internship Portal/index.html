@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pehla Kadam - Student Internship Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app">
+
+                                     
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="mark">PK</div>
+        <div>
+          <b>Pehla Kadam</b>
+          <small>Internship Portal</small>
+        </div>
+      </div>
+
+      <nav class="menu">
+        <button class="menu-item active" data-action="view" data-view="browse">
+          <span class="ico">🧭</span><em>Browse</em>
+        </button>
+        <button class="menu-item" data-action="view" data-view="board">
+          <span class="ico">🗂️</span><em>My Board</em><i class="pill" id="boardCount">0</i>
+        </button>
+        <button class="menu-item" data-action="view" data-view="profile">
+          <span class="ico">👤</span><em>My Profile</em>
+        </button>
+      </nav>
+
+      <div class="side-card">
+        <p>Profile strength</p>
+        <div class="meter"><div id="meterFill"></div></div>
+        <small id="meterText">0% complete</small>
+      </div>
+    </aside>
+
+                                  
+    <main class="content">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Namaste 👋</h1>
+          <p id="pageSub">Find an internship that fits your skills.</p>
+        </div>
+        <div class="avatar" id="avatar">?</div>
+      </header>
+
+                     
+      <section id="view-browse">
+        <div class="filters">
+          <div class="searchbox">
+            <span>🔍</span>
+            <input type="text" id="search" placeholder="Search roles, companies or skills">
+          </div>
+          <select id="sort">
+            <option value="newest">Newest first</option>
+            <option value="match">Best skill match</option>
+            <option value="stipend">Highest stipend</option>
+            <option value="deadline">Closing soon</option>
+          </select>
+        </div>
+
+        <div class="chips" id="categoryChips"></div>
+
+        <div class="row-tools">
+          <div class="segment" id="modeSeg">
+            <button class="on" data-action="mode" data-mode="All">All</button>
+            <button data-action="mode" data-mode="Remote">Remote</button>
+            <button data-action="mode" data-mode="On-site">On-site</button>
+            <button data-action="mode" data-mode="Hybrid">Hybrid</button>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="savedOnly"> <span>♥ Saved only</span>
+          </label>
+          <span class="result-text" id="resultText"></span>
+        </div>
+
+        <div class="split">
+          <div class="list" id="list"></div>
+          <aside class="detail" id="detail"></aside>
+        </div>
+      </section>
+
+                    
+      <section id="view-board" hidden>
+        <p class="hint">Drag a card to another column to change its stage, or use the arrow buttons. (Demo: no real company is reviewing these.)</p>
+        <div class="board" id="board"></div>
+      </section>
+
+                      
+      <section id="view-profile" hidden>
+        <div class="profile-grid">
+          <form class="panel" id="profileForm" novalidate>
+            <h2>Your details</h2>
+            <p class="hint">Saved on this device. We use it to fill applications and calculate your skill match.</p>
+
+            <div class="two">
+              <div class="field"><label for="pName">Full name</label><input id="pName" type="text" placeholder="Your name"></div>
+              <div class="field"><label for="pPhone">Phone</label><input id="pPhone" type="tel" maxlength="10" placeholder="10 digit number"></div>
+            </div>
+            <div class="field"><label for="pEmail">Email</label><input id="pEmail" type="email" placeholder="you@example.com"></div>
+            <div class="field"><label for="pCollege">College and course</label><input id="pCollege" type="text" placeholder="e.g. Uttaranchal University, MCA"></div>
+            <div class="field">
+              <label for="pSkills">Your skills (separate with commas)</label>
+              <textarea id="pSkills" rows="3" placeholder="e.g. HTML, CSS, JavaScript, Python, SQL"></textarea>
+            </div>
+
+            <p class="error" id="profileError"></p>
+            <button type="submit" class="btn primary">Save profile</button>
+          </form>
+
+          <div class="panel tip">
+            <h2>How skill match works</h2>
+            <p>Every internship lists the skills it needs. We compare them with the skills you add here and show a percentage.</p>
+            <p>A higher match means a better chance, so add all the skills you really have.</p>
+            <div class="skill-preview" id="skillPreview"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+                                          
+  <div class="backdrop" id="backdrop" data-action="close-drawer"></div>
+  <aside class="drawer" id="drawer"></aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

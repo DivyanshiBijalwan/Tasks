@@ -1,6 +1,6 @@
-// list of products
-// image = photo link (from Unsplash, free to use)
-// emoji = shown only if the photo file is missing
+
+
+
 var products = [
   { id: 1, name: "Wireless Headphones", price: 1499, image: "https://images.unsplash.com/photo-1528017486352-b49206ec821b?w=600&h=600&fit=crop&auto=format&q=80", emoji: "🎧", tag: "Best Seller" },
   { id: 2, name: "Travel Backpack", price: 999, image: "https://images.unsplash.com/photo-1681334921874-5bafe8acf433?w=600&h=600&fit=crop&auto=format&q=80", emoji: "🎒", tag: "New" },
@@ -10,15 +10,15 @@ var products = [
   { id: 6, name: "Steel Water Bottle", price: 349, image: "https://images.unsplash.com/photo-1544003484-3cd181d17917?w=600&h=600&fit=crop&auto=format&q=80", emoji: "🧴", tag: "New" }
 ];
 
-// cart items are saved as {id, qty}. We get them from localStorage
+
 var cart = JSON.parse(localStorage.getItem("cart")) || [];
 
-// save cart so it stays after refresh
+
 function saveCart() {
   localStorage.setItem("cart", JSON.stringify(cart));
 }
 
-// find a product using its id
+
 function findProduct(id) {
   for (var i = 0; i < products.length; i++) {
     if (products[i].id == id) {
@@ -27,13 +27,13 @@ function findProduct(id) {
   }
 }
 
-// make the photo html. If the photo is not found, the image hides itself
-// and the emoji behind it is visible
+
+
 function makePhoto(p) {
   return "<img src='" + p.image + "' alt='" + p.name + "' onerror=\"this.style.display='none'\">";
 }
 
-// show all products on the page
+
 function showProducts() {
   var box = document.getElementById("products");
   box.innerHTML = "";
@@ -55,7 +55,7 @@ function showProducts() {
   }
 }
 
-// add product to cart (if it is already there, increase quantity)
+
 function addToCart(id) {
   for (var i = 0; i < cart.length; i++) {
     if (cart[i].id == id) {
@@ -71,13 +71,13 @@ function addToCart(id) {
   showCart();
 }
 
-// increase or decrease quantity (change is +1 or -1)
+
 function changeQty(id, change) {
   for (var i = 0; i < cart.length; i++) {
     if (cart[i].id == id) {
       cart[i].qty = cart[i].qty + change;
 
-      // if quantity becomes 0, remove the item
+      
       if (cart[i].qty <= 0) {
         cart.splice(i, 1);
       }
@@ -88,7 +88,7 @@ function changeQty(id, change) {
   showCart();
 }
 
-// remove one product from cart
+
 function removeItem(id) {
   cart = cart.filter(function (item) {
     return item.id != id;
@@ -97,14 +97,14 @@ function removeItem(id) {
   showCart();
 }
 
-// remove everything
+
 function clearCart() {
   cart = [];
   saveCart();
   showCart();
 }
 
-// show cart items, count and total
+
 function showCart() {
   var box = document.getElementById("cartItems");
   box.innerHTML = "";
@@ -147,6 +147,6 @@ function showCart() {
   document.getElementById("count").textContent = count;
 }
 
-// run when page opens
+
 showProducts();
 showCart();

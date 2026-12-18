@@ -24,7 +24,7 @@ h1 {
   margin-bottom: 25px;
 }
 
-/* search */
+            
 .search-box {
   display: flex;
   gap: 8px;
@@ -62,7 +62,7 @@ h1 {
   color: #d9534f;
 }
 
-/* weather card */
+                  
 .weather-card {
   display: none;
   background-color: #ffffff;
@@ -126,7 +126,7 @@ h1 {
   margin-bottom: 10px;
 }
 
-/* forecast */
+              
 .forecast {
   display: flex;
   gap: 8px;

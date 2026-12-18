@@ -1,4 +1,4 @@
-// ---------- data (sample) ----------
+
 var services = [
   { name: "General Checkup", icon: "🩺", text: "Regular health checkups and treatment for common illness." },
   { name: "Cardiology", icon: "❤️", text: "Heart care, ECG and blood pressure management." },
@@ -8,7 +8,7 @@ var services = [
   { name: "Dermatology", icon: "🧴", text: "Skin, hair and allergy related treatment." }
 ];
 
-// days: 0 = Sunday, 1 = Monday ... 6 = Saturday
+
 var doctors = [
   { id: 1, name: "Dr. Rohit Verma", dept: "General Checkup", exp: 12, time: "10 AM - 5 PM", days: [1, 2, 3, 4, 5, 6], color: "#19a7a0" },
   { id: 2, name: "Dr. Ananya Sharma", dept: "Cardiology", exp: 15, time: "10 AM - 4 PM", days: [1, 3, 5], color: "#e5707a" },
@@ -21,11 +21,11 @@ var doctors = [
 var timeSlots = ["10:00 AM", "11:00 AM", "12:00 PM", "02:00 PM", "03:00 PM", "04:00 PM"];
 var dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
-// saved appointments (kept in localStorage)
+
 var appointments = JSON.parse(localStorage.getItem("appointments")) || [];
 var selectedSlot = "";
 
-// ---------- small helper functions ----------
+
 function saveAppointments() {
   localStorage.setItem("appointments", JSON.stringify(appointments));
 }
@@ -38,13 +38,13 @@ function findDoctor(id) {
   }
 }
 
-// first letters of the doctor name (ignoring "Dr.")
+
 function getInitials(name) {
   var parts = name.replace("Dr. ", "").split(" ");
   return parts[0][0] + parts[1][0];
 }
 
-// today's date as yyyy-mm-dd (local time)
+
 function todayString() {
   var d = new Date();
   var month = String(d.getMonth() + 1).padStart(2, "0");
@@ -52,14 +52,14 @@ function todayString() {
   return d.getFullYear() + "-" + month + "-" + day;
 }
 
-// make "2026-12-20" look like "20 Dec 2026"
+
 function prettyDate(dateText) {
   var parts = dateText.split("-");
   var d = new Date(parts[0], parts[1] - 1, parts[2]);
   return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 }
 
-// ---------- services ----------
+
 function showServices() {
   var box = document.getElementById("services-list");
   for (var i = 0; i < services.length; i++) {
@@ -73,7 +73,7 @@ function showServices() {
   }
 }
 
-// ---------- doctors ----------
+
 function showFilters() {
   var box = document.getElementById("filters");
   box.innerHTML = "<button class='active' onclick=\"filterDoctors('All', this)\">All</button>";
@@ -105,7 +105,7 @@ function showDoctors(dept) {
       continue;
     }
 
-    // make day list like "Mon, Wed, Fri"
+    
     var days = d.days.map(function (n) {
       return dayNames[n].substring(0, 3);
     }).join(", ");
@@ -122,14 +122,14 @@ function showDoctors(dept) {
   }
 }
 
-// when "Book Appointment" is clicked on a doctor card
+
 function chooseDoctor(id) {
   document.getElementById("doctor").value = id;
   showSlots();
   document.getElementById("book").scrollIntoView();
 }
 
-// ---------- booking form ----------
+
 function fillDoctorList() {
   var select = document.getElementById("doctor");
   select.innerHTML = "<option value=''>Select a doctor</option>";
@@ -140,7 +140,7 @@ function fillDoctorList() {
   }
 }
 
-// is this slot already booked for this doctor and date?
+
 function isBooked(doctorId, date, time) {
   for (var i = 0; i < appointments.length; i++) {
     var a = appointments[i];
@@ -151,7 +151,7 @@ function isBooked(doctorId, date, time) {
   return false;
 }
 
-// show the time slot buttons
+
 function showSlots() {
   var box = document.getElementById("slots");
   var doctorId = document.getElementById("doctor").value;
@@ -163,7 +163,7 @@ function showSlots() {
     return;
   }
 
-  // check if the doctor works on that day
+  
   var doctor = findDoctor(doctorId);
   var parts = date.split("-");
   var weekday = new Date(parts[0], parts[1] - 1, parts[2]).getDay();
@@ -203,7 +203,7 @@ function selectSlot(btn) {
   selectedSlot = btn.textContent;
 }
 
-// ---------- book the appointment ----------
+
 function bookAppointment(event) {
   event.preventDefault();
 
@@ -214,7 +214,7 @@ function bookAppointment(event) {
   var reason = document.getElementById("reason").value.trim();
   var error = document.getElementById("error");
 
-  // check the inputs
+  
   if (name == "") {
     error.textContent = "Please enter your name.";
     return;
@@ -249,21 +249,21 @@ function bookAppointment(event) {
   });
   saveAppointments();
 
-  // show confirmation message
+  
   var doctor = findDoctor(doctorId);
   var success = document.getElementById("success");
   success.textContent = "✅ Appointment confirmed! " + name + ", your appointment with " +
     doctor.name + " is booked on " + prettyDate(date) + " at " + selectedSlot + ".";
   success.style.display = "block";
 
-  // clear the form
+  
   document.getElementById("bookForm").reset();
   selectedSlot = "";
   showSlots();
   showAppointments();
 }
 
-// ---------- my appointments ----------
+
 function showAppointments() {
   var box = document.getElementById("appointments-list");
   box.innerHTML = "";
@@ -280,7 +280,7 @@ function showAppointments() {
     var card = document.createElement("div");
     card.className = "appt";
 
-    // user text is added with textContent so it is safe
+    
     var info = document.createElement("div");
     var title = document.createElement("b");
     title.textContent = doctor.name + " (" + doctor.dept + ")";
@@ -319,7 +319,7 @@ function cancelAppointment(id) {
   document.getElementById("success").style.display = "none";
 }
 
-// ---------- run when page opens ----------
+
 document.getElementById("date").min = todayString();
 showServices();
 showFilters();

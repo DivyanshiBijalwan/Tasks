@@ -1,4 +1,4 @@
-// ---------- sample data ----------
+
 var notices = [
   "Semester exam forms will be available from next week.",
   "Library will remain open till 7 PM during exam days.",
@@ -63,8 +63,8 @@ var students = [
   { roll: "BCA2602", name: "Mohit Saini", course: "BCA", year: 1, cgpa: 7.4 }
 ];
 
-// daysFromToday: negative = already happened, positive = coming soon
-// (dates are calculated from today so "Upcoming" always works)
+
+
 var events = [
   { name: "Annual Tech Fest", place: "Main Auditorium", daysFromToday: 12, text: "Coding contest, project expo and robotics." },
   { name: "Campus Placement Drive", place: "Placement Cell", daysFromToday: 5, text: "Companies visit for final year students." },
@@ -76,18 +76,18 @@ var events = [
 
 var months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 
-// ---------- small helpers ----------
+
 function getInitials(name) {
   var parts = name.replace("Dr. ", "").replace("Prof. ", "").replace("Ms. ", "").replace("Mr. ", "").split(" ");
   return parts[0][0] + parts[1][0];
 }
 
-// ---------- mobile menu ----------
+
 function toggleMenu() {
   document.getElementById("navLinks").classList.toggle("open");
 }
 
-// close menu after clicking a link (mobile)
+
 var navAnchors = document.querySelectorAll("#navLinks a");
 for (var i = 0; i < navAnchors.length; i++) {
   navAnchors[i].onclick = function () {
@@ -95,14 +95,14 @@ for (var i = 0; i < navAnchors.length; i++) {
   };
 }
 
-// ---------- notice bar (changes every 4 seconds) ----------
+
 var noticeIndex = 0;
 function changeNotice() {
   document.getElementById("noticeText").textContent = notices[noticeIndex];
   noticeIndex = (noticeIndex + 1) % notices.length;
 }
 
-// ---------- animated numbers ----------
+
 function countUp(element) {
   var target = Number(element.getAttribute("data-target"));
   var current = 0;
@@ -133,7 +133,7 @@ function startCounters() {
   }
 }
 
-// ---------- facilities ----------
+
 function showFacilities() {
   var box = document.getElementById("facilities");
   for (var i = 0; i < facilities.length; i++) {
@@ -146,7 +146,7 @@ function showFacilities() {
   }
 }
 
-// ---------- departments ----------
+
 function showDepartments() {
   var box = document.getElementById("departments-list");
   for (var i = 0; i < departments.length; i++) {
@@ -163,7 +163,7 @@ function showDepartments() {
   }
 }
 
-// when a department card is clicked: filter the courses and scroll there
+
 function openDepartment(name) {
   document.getElementById("courseSearch").value = "";
   document.getElementById("courseLevel").value = "All";
@@ -172,7 +172,7 @@ function openDepartment(name) {
   document.getElementById("courses").scrollIntoView();
 }
 
-// fill a <select> with "All" + department names
+
 function fillDepartmentSelect(id, allText) {
   var select = document.getElementById(id);
   select.innerHTML = "<option value='All'>" + allText + "</option>";
@@ -181,7 +181,7 @@ function fillDepartmentSelect(id, allText) {
   }
 }
 
-// ---------- courses ----------
+
 function showCourses() {
   var search = document.getElementById("courseSearch").value.trim().toLowerCase();
   var dept = document.getElementById("courseDept").value;
@@ -219,7 +219,7 @@ function showCourses() {
   document.getElementById("courseCount").textContent = "Showing " + count + " of " + courses.length + " courses";
 }
 
-// ---------- faculty ----------
+
 function showFaculty() {
   var dept = document.getElementById("facultyDept").value;
   var box = document.getElementById("faculty-list");
@@ -247,7 +247,7 @@ function showFaculty() {
   }
 }
 
-// ---------- students (search + sort) ----------
+
 var sortKey = "roll";
 var sortAscending = true;
 
@@ -265,7 +265,7 @@ function fillStudentCourses() {
 }
 
 function sortStudents(key) {
-  // click the same heading again = reverse the order
+  
   if (sortKey == key) {
     sortAscending = !sortAscending;
   } else {
@@ -279,14 +279,14 @@ function showStudents() {
   var search = document.getElementById("studentSearch").value.trim().toLowerCase();
   var course = document.getElementById("studentCourse").value;
 
-  // filter
+  
   var list = students.filter(function (s) {
     var matchCourse = (course == "All" || s.course == course);
     var matchSearch = (s.name.toLowerCase().indexOf(search) != -1 || s.roll.toLowerCase().indexOf(search) != -1);
     return matchCourse && matchSearch;
   });
 
-  // sort
+  
   list.sort(function (a, b) {
     var x = a[sortKey];
     var y = b[sortKey];
@@ -295,7 +295,7 @@ function showStudents() {
     return 0;
   });
 
-  // show rows
+  
   var body = document.getElementById("students-list");
   body.innerHTML = "";
 
@@ -319,7 +319,7 @@ function showStudents() {
     body.innerHTML = "<tr><td colspan='5' style='text-align:center;color:#7b8199'>No students found.</td></tr>";
   }
 
-  // sort arrows
+  
   var keys = ["roll", "name", "course", "year", "cgpa"];
   for (var k = 0; k < keys.length; k++) {
     document.getElementById("arrow-" + keys[k]).textContent = "";
@@ -329,7 +329,7 @@ function showStudents() {
   document.getElementById("studentCount").textContent = "Showing " + list.length + " of " + students.length + " students";
 }
 
-// ---------- events ----------
+
 function filterEvents(type, btn) {
   var buttons = document.querySelectorAll("#eventFilters button");
   for (var i = 0; i < buttons.length; i++) {
@@ -344,7 +344,7 @@ function showEvents(type) {
   box.innerHTML = "";
   var count = 0;
 
-  // sort: nearest date first
+  
   var sorted = events.slice().sort(function (a, b) {
     return a.daysFromToday - b.daysFromToday;
   });
@@ -357,7 +357,7 @@ function showEvents(type) {
     if (type == "Completed" && isUpcoming) continue;
     count++;
 
-    // calculate the date from today
+    
     var date = new Date();
     date.setDate(date.getDate() + e.daysFromToday);
 
@@ -380,7 +380,7 @@ function showEvents(type) {
   }
 }
 
-// ---------- enquiry form ----------
+
 function fillEnquiryCourses() {
   var select = document.getElementById("enqCourse");
   select.innerHTML = "<option value=''>Course you are interested in</option>";
@@ -419,7 +419,7 @@ function sendEnquiry(event) {
   event.target.reset();
 }
 
-// ---------- run when page opens ----------
+
 changeNotice();
 setInterval(changeNotice, 4000);
 startCounters();

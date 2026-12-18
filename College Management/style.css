@@ -1,4 +1,4 @@
-/* colors are kept here so they are easy to change */
+                                                     
 :root {
   --main: #1f3a6e;
   --main-dark: #14284f;
@@ -40,7 +40,7 @@ h2,
   font-family: "Playfair Display", Georgia, serif;
 }
 
-/* ---------- navbar ---------- */
+                                  
 .navbar {
   position: sticky;
   top: 0;
@@ -93,7 +93,7 @@ h2,
   color: var(--text);
 }
 
-/* ---------- notice bar ---------- */
+                                      
 .notice-bar {
   background-color: var(--gold-light);
   color: #6b5316;
@@ -102,7 +102,7 @@ h2,
   padding: 9px 16px;
 }
 
-/* ---------- hero ---------- */
+                                
 .hero {
   max-width: 1100px;
   margin: 28px auto 0 auto;
@@ -193,7 +193,7 @@ h2,
   transform: translateY(-2px);
 }
 
-/* ---------- sections ---------- */
+                                    
 .section {
   max-width: 1100px;
   margin: auto;
@@ -235,7 +235,7 @@ h2,
   margin: 6px auto 30px auto;
 }
 
-/* ---------- stats and facilities ---------- */
+                                                
 .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -301,7 +301,7 @@ h2,
   color: var(--grey);
 }
 
-/* ---------- departments ---------- */
+                                       
 .departments {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -353,7 +353,7 @@ h2,
   color: var(--main);
 }
 
-/* ---------- toolbar (search + select) ---------- */
+                                                     
 .toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -394,7 +394,7 @@ h2,
   padding: 20px 0;
 }
 
-/* ---------- courses ---------- */
+                                   
 .courses {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -454,7 +454,7 @@ h2,
   font-size: 11px;
 }
 
-/* ---------- faculty ---------- */
+                                   
 .faculty {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -506,7 +506,7 @@ h2,
   color: var(--grey);
 }
 
-/* ---------- students table ---------- */
+                                          
 .table-wrap {
   overflow-x: auto;
   background-color: #ffffff;
@@ -580,7 +580,7 @@ tbody tr:hover {
   margin-top: 14px;
 }
 
-/* ---------- events ---------- */
+                                  
 .filters {
   display: flex;
   justify-content: center;
@@ -685,7 +685,7 @@ tbody tr:hover {
   color: #7b8199;
 }
 
-/* ---------- contact ---------- */
+                                   
 .contact-wrap {
   display: grid;
   grid-template-columns: 1fr 1.3fr;
@@ -756,7 +756,7 @@ tbody tr:hover {
   font-size: 14px;
 }
 
-/* ---------- footer ---------- */
+                                  
 .footer {
   text-align: center;
   padding: 25px 20px;
@@ -765,7 +765,7 @@ tbody tr:hover {
   margin-top: 40px;
 }
 
-/* ---------- responsive ---------- */
+                                      
 @media (max-width: 900px) {
   .stats {
     grid-template-columns: repeat(2, 1fr);

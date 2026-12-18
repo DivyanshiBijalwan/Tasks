@@ -1,10 +1,10 @@
-// prices for each plan
+
 var monthly = [149, 349, 699];
 var yearly = [1490, 3490, 6990];
 
 var type = "monthly";
 
-// change between monthly and yearly
+
 function setPlan(selected) {
   type = selected;
 
@@ -20,19 +20,19 @@ function setPlan(selected) {
   document.getElementById("price2").innerHTML = prices[1];
   document.getElementById("price3").innerHTML = prices[2];
 
-  // change the /month text on all cards
+  
   var per = document.getElementsByClassName("per");
   for (var i = 0; i < per.length; i++) {
     per[i].innerHTML = word;
   }
 
-  // highlight the selected button
+  
   document.getElementById("monthlyBtn").classList.remove("active");
   document.getElementById("yearlyBtn").classList.remove("active");
   document.getElementById(type + "Btn").classList.add("active");
 }
 
-// show which plan was chosen
+
 function choosePlan(name, priceId) {
   var price = document.getElementById(priceId).innerHTML;
   var word = "per month";

@@ -24,7 +24,7 @@ h1 {
   margin-bottom: 25px;
 }
 
-/* search */
+            
 .search-box {
   display: flex;
   gap: 8px;
@@ -62,7 +62,7 @@ h1 {
   color: #d9534f;
 }
 
-/* country card */
+                  
 .country-card {
   background-color: #ffffff;
   border-radius: 12px;
@@ -108,7 +108,7 @@ h1 {
   text-align: right;
 }
 
-/* other matches */
+                   
 .others {
   margin-top: 18px;
   text-align: center;
@@ -141,7 +141,7 @@ h1 {
   }
 }
 
-/* emoji flag (used only when no flag image is available) */
+                                                            
 .emoji-flag {
   font-size: 90px;
   text-align: center;
