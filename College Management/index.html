@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uttaranchal University, Dehradun - College Management Frontend</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="logo"><em class="crest"></em> Uttaranchal<span>University</span></a>
+      <button class="menu-btn" id="menuBtn" onclick="toggleMenu()">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#departments">Departments</a>
+        <a href="#courses">Courses</a>
+        <a href="#faculty">Faculty</a>
+        <a href="#students">Students</a>
+        <a href="#events">Events</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- notice bar -->
+  <div class="notice-bar">
+    <b>📢 Sample Notice:</b>
+    <span id="noticeText"></span>
+  </div>
+
+  <!-- hero -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <span class="small-tag">Dehradun, Uttarakhand</span>
+      <h1>Uttaranchal University, Dehradun</h1>
+      <p>College Management Frontend: explore departments, courses, faculty, students and events in one place.</p>
+      <div class="hero-buttons">
+        <a href="#courses" class="btn-main">Explore Courses</a>
+        <a href="#contact" class="btn-light">Admission Enquiry</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- about / stats -->
+  <section class="section" id="about">
+    <h2 class="title">About the University</h2>
+    <p class="subtitle">Learning, research and campus life</p>
+
+    <div class="stats">
+      <div class="stat"><b data-target="25">0</b><span>Years of Excellence</span></div>
+      <div class="stat"><b data-target="6">0</b><span>Departments</span></div>
+      <div class="stat"><b data-target="3200">0</b><span>Students</span></div>
+      <div class="stat"><b data-target="180">0</b><span>Faculty Members</span></div>
+    </div>
+
+    <div class="facilities" id="facilities"></div>
+  </section>
+
+  <!-- departments -->
+  <section class="section alt" id="departments">
+    <h2 class="title">Departments</h2>
+    <p class="subtitle">Click a department to see its courses</p>
+    <div class="departments" id="departments-list"></div>
+  </section>
+
+  <!-- courses -->
+  <section class="section" id="courses">
+    <h2 class="title">Courses</h2>
+    <p class="subtitle">Undergraduate and postgraduate programs</p>
+
+    <div class="toolbar">
+      <input type="text" id="courseSearch" placeholder="Search course..." oninput="showCourses()">
+      <select id="courseDept" onchange="showCourses()"></select>
+      <select id="courseLevel" onchange="showCourses()">
+        <option value="All">All Levels</option>
+        <option value="UG">Undergraduate</option>
+        <option value="PG">Postgraduate</option>
+      </select>
+    </div>
+    <p class="result-text" id="courseCount"></p>
+    <div class="courses" id="courses-list"></div>
+  </section>
+
+  <!-- faculty -->
+  <section class="section alt" id="faculty">
+    <h2 class="title">Our Faculty</h2>
+    <p class="subtitle">Sample faculty profiles for this project</p>
+    <div class="toolbar">
+      <select id="facultyDept" onchange="showFaculty()"></select>
+    </div>
+    <div class="faculty" id="faculty-list"></div>
+  </section>
+
+  <!-- students -->
+  <section class="section" id="students">
+    <h2 class="title">Student Records</h2>
+    <p class="subtitle">Sample student list. Click a column heading to sort.</p>
+
+    <div class="toolbar">
+      <input type="text" id="studentSearch" placeholder="Search by name or roll no..." oninput="showStudents()">
+      <select id="studentCourse" onchange="showStudents()"></select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th onclick="sortStudents('roll')">Roll No <i id="arrow-roll"></i></th>
+            <th onclick="sortStudents('name')">Name <i id="arrow-name"></i></th>
+            <th onclick="sortStudents('course')">Course <i id="arrow-course"></i></th>
+            <th onclick="sortStudents('year')">Year <i id="arrow-year"></i></th>
+            <th onclick="sortStudents('cgpa')">CGPA <i id="arrow-cgpa"></i></th>
+          </tr>
+        </thead>
+        <tbody id="students-list"></tbody>
+      </table>
+    </div>
+    <p class="result-text" id="studentCount"></p>
+  </section>
+
+  <!-- events -->
+  <section class="section alt" id="events">
+    <h2 class="title">Events</h2>
+    <p class="subtitle">What is happening on our campus</p>
+    <div class="filters" id="eventFilters">
+      <button class="active" onclick="filterEvents('All', this)">All</button>
+      <button onclick="filterEvents('Upcoming', this)">Upcoming</button>
+      <button onclick="filterEvents('Completed', this)">Completed</button>
+    </div>
+    <div class="events" id="events-list"></div>
+  </section>
+
+  <!-- contact -->
+  <section class="section" id="contact">
+    <h2 class="title">Contact and Admission Enquiry</h2>
+    <p class="subtitle">Send us your question and we will reply soon</p>
+
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <h3>Get in Touch</h3>
+        <p>📍 Dehradun, Uttarakhand, India</p>
+        <p>📞 +91 00000 00000</p>
+        <p>✉️ info@example.edu</p>
+        <p>🕘 Mon - Sat, 9:00 AM - 4:00 PM</p>
+      </div>
+
+      <form class="contact-form" onsubmit="sendEnquiry(event)" novalidate>
+        <input type="text" id="enqName" placeholder="Your name">
+        <input type="email" id="enqEmail" placeholder="Your email">
+        <select id="enqCourse"></select>
+        <textarea id="enqMessage" rows="3" placeholder="Your message..."></textarea>
+        <p class="error" id="enqError"></p>
+        <button type="submit" class="btn-main full">Send Enquiry</button>
+        <p class="thanks" id="enqThanks"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 Uttaranchal University, Dehradun. College Management Frontend, a student project with sample data. This is not the official university website.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
