@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StaffDesk - Employee Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="layout">
+
+    <!-- left sidebar -->
+    <aside class="side">
+      <div class="brand">
+        <span class="logo">SD</span>
+        <div>
+          <h1>StaffDesk</h1>
+          <p>Employee management</p>
+        </div>
+      </div>
+      <p class="side-label">Departments</p>
+      <nav id="deptList" class="dept-list"></nav>
+      <button class="btn primary wide" id="addBtn">+ Add employee</button>
+    </aside>
+
+    <!-- main area -->
+    <main class="main">
+      <header class="main-head">
+        <div>
+          <h2 id="deptTitle">Our team</h2>
+          <p id="summary" class="summary"></p>
+        </div>
+      </header>
+
+      <section class="tools">
+        <input type="text" id="search" placeholder="Search by name, role or email">
+        <select id="statusFilter">
+          <option value="all">All status</option>
+          <option value="Working">Working</option>
+          <option value="On leave">On leave</option>
+        </select>
+        <select id="sortBy">
+          <option value="newest">Newest first</option>
+          <option value="name">Name A-Z</option>
+          <option value="salary">Salary high to low</option>
+          <option value="joined">Oldest joining date</option>
+        </select>
+      </section>
+
+      <p class="count" id="count"></p>
+
+      <section class="grid" id="grid"></section>
+
+      <div class="empty" id="empty" hidden>
+        <p>No employees found.</p>
+        <small>Try a different search or add a new employee.</small>
+      </div>
+    </main>
+  </div>
+
+  <!-- add / edit form -->
+  <div class="overlay" id="formModal" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="formTitle">Add employee</h2>
+        <button class="close" data-close="formModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="empForm" novalidate>
+        <input type="hidden" id="empId">
+
+        <div class="grid2">
+          <div class="field">
+            <label for="fName">Full name</label>
+            <input type="text" id="fName" placeholder="e.g. Neha Rawat">
+            <small class="err" id="eName"></small>
+          </div>
+          <div class="field">
+            <label for="fRole">Job role</label>
+            <input type="text" id="fRole" placeholder="e.g. Accountant">
+            <small class="err" id="eRole"></small>
+          </div>
+          <div class="field">
+            <label for="fEmail">Email</label>
+            <input type="email" id="fEmail" placeholder="name@company.com">
+            <small class="err" id="eEmail"></small>
+          </div>
+          <div class="field">
+            <label for="fPhone">Phone</label>
+            <input type="text" id="fPhone" placeholder="10 digit mobile number" maxlength="10">
+            <small class="err" id="ePhone"></small>
+          </div>
+          <div class="field">
+            <label for="fDept">Department</label>
+            <select id="fDept"></select>
+            <small class="err" id="eDept"></small>
+          </div>
+          <div class="field">
+            <label for="fSalary">Monthly salary (Rs.)</label>
+            <input type="number" id="fSalary" placeholder="e.g. 25000" min="0">
+            <small class="err" id="eSalary"></small>
+          </div>
+          <div class="field">
+            <label for="fJoin">Joining date</label>
+            <input type="date" id="fJoin">
+            <small class="err" id="eJoin"></small>
+          </div>
+          <div class="field">
+            <label for="fStatus">Status</label>
+            <select id="fStatus">
+              <option>Working</option>
+              <option>On leave</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-foot">
+          <button type="button" class="btn ghost" data-close="formModal">Cancel</button>
+          <button type="submit" class="btn primary" id="saveBtn">Save employee</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- view details -->
+  <div class="overlay" id="viewModal" hidden>
+    <div class="modal small">
+      <div class="modal-head">
+        <h2>Employee details</h2>
+        <button class="close" data-close="viewModal" aria-label="Close">&times;</button>
+      </div>
+      <div id="viewBody"></div>
+    </div>
+  </div>
+
+  <!-- delete confirm -->
+  <div class="overlay" id="delModal" hidden>
+    <div class="modal tiny">
+      <h2>Delete employee?</h2>
+      <p id="delText"></p>
+      <div class="modal-foot">
+        <button class="btn ghost" data-close="delModal">Keep</button>
+        <button class="btn danger" id="delYes">Yes, delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
