@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GoJourney Travel Booking</title>
+<meta name="claude:search" content="A travel booking website demo with destinations across India. Search trips, view package itineraries, book tickets, then view, change or cancel reservations shown as ticket stubs.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><b>GoJourney</b><nav><a href="#explore">Explore</a><a href="#trips">Trips</a><a href="#bookings">My bookings</a></nav></header>
+<main>
+<section id="explore">
+  <div class="hero"><div id="slide"></div><div class="cap"><h1>Where to next?</h1><p id="capText" aria-live="off"></p><div class="row"><button class="main" id="go"></button></div></div></div>
+  <h2>Destinations</h2>
+  <div class="grid" id="dests"></div>
+</section>
+<section id="trips" hidden>
+  <h2>Find a trip</h2>
+  <form class="search" id="search">
+    <label>Destination<select name="place"><option value="">Anywhere</option></select></label>
+    <label>Trip style<select name="style"><option value="">Any</option><option>Mountains</option><option>Beach</option><option>Heritage</option><option>Nature</option></select></label>
+    <label>Maximum price per person (₹)<input name="max" type="number" min="0" step="1000" placeholder="No limit"></label>
+    <label>Sort by<select name="sort"><option value="low">Lowest price</option><option value="days">Shortest trip</option><option value="fav">Saved first</option></select></label>
+  </form>
+  <h2 id="count"></h2>
+  <div class="grid" id="list"></div>
+</section>
+<section id="bookings" hidden>
+  <h2>My bookings</h2>
+  <div id="mine"></div>
+</section>
+</main>
+<dialog id="dlg"></dialog>
+<script src="script.js"></script>
+</body>
+</html>
