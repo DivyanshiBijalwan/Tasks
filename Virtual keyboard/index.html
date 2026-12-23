@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Virtual Keyboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Virtual keyboard</h1>
+    <textarea id="out" rows="7" inputmode="none" placeholder="Click the keys or type here" aria-label="Typed text" autofocus></textarea>
+    <div class="bar">
+      <span id="count">0 characters</span>
+      <span><button id="copy">Copy text</button> <button id="clear">Clear</button></span>
+    </div>
+    <div id="keyboard"></div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
